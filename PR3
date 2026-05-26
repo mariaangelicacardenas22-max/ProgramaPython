@@ -1,0 +1,99 @@
+# Matriz de artículos
+inventario = [
+    ["A100E", "Televisor", 15, 10],
+    ["B101F", "Celular", 7, 14],
+    ["C102G", "Computador", 6, 8],
+    ["D103H", "Tablet", 6, 9],
+    ["E104I", "Escaner", 2, 5]
+]
+
+
+# Cantidad a pedir para cada articulo
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+
+# Inventario
+def inventariO():
+    print("\nInventario:")
+    for articulo in inventario:
+        print(f"Código: {articulo[0]} | Artículo: {articulo[1]} | Stock actual: {articulo[2]} | Stock mínimo: {articulo[3]}")
+    print()
+
+
+# Lista de pedidos 
+def pedidos():
+    print("\nLista de pedidos")
+    hay_pedidos = False
+
+    for articulo in inventario:
+        codigo, articulo, stock_actual, stock_minimo = articulo
+        cantidad = calcular_pedido(stock_actual, stock_minimo)
+
+        if cantidad > 0:
+            print(f"Código: {codigo} | Artículo: {articulo} | Cantidad a pedir: {cantidad}")
+            hay_pedidos = True
+
+    if not hay_pedidos:
+        print("No se necesitan pedidos.")
+
+
+# Agregar artículo
+def agregar_articulo():
+    print("\nAgregar artículo")
+    codigo = input("Código (Ejemplo: F105J): ")
+    nombre = input("Artículo: ")
+    stock_actual = int(input("Stock actual: "))
+    stock_minimo = int(input("Stock mínimo: "))
+
+    inventario.append([codigo, nombre, stock_actual, stock_minimo])
+    print("Artículo agregado correctamente.\n")
+
+
+# Eliminar artículo
+def eliminar_articulo():
+    print("\nEliminar artículo")
+    codigo_buscar = input("Ingrese el código del artículo a eliminar: ")
+
+    for articulo in inventario:
+        if articulo[0] == codigo_buscar:
+            inventario.remove(articulo)
+            print("Artículo eliminado correctamente.\n")
+            return
+
+    print("No se encontró el artículo.\n")
+
+
+
+ # Menú
+while True:
+    print("MENÚ PRINCIPAL")
+    print("1. Inventario")
+    print("2. Pedidos")
+    print("3. Agregar artículo")
+    print("4. Eliminar artículo")
+    print("5. Salir")
+
+
+    opcion = input("Seleccione una opción: ")
+
+    if opcion == "1":
+        print("1. Inventario")
+        inventariO()
+    elif opcion == "2":
+        print("2. Pedidos")
+        pedidos()
+    elif opcion == "3":
+        print("3. Agregar artículo")
+        agregar_articulo()
+    elif opcion == "4":
+        print("4. Eliminar artículo")
+        eliminar_articulo()
+    elif opcion == "5":
+        print("Saliendo del programa...")
+        break
+    else:
+        print("Opción inválida.\n")
